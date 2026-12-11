@@ -8,9 +8,6 @@ package io.spring.start.site.extension.dependency.elasticsearch;
 import io.spring.initializr.generator.buildsystem.Build;
 import io.spring.initializr.generator.condition.ConditionalOnRequestedDependency;
 import io.spring.initializr.generator.language.ClassName;
-import io.spring.initializr.generator.project.ProjectDescription;
-import io.spring.initializr.generator.version.VersionParser;
-import io.spring.initializr.generator.version.VersionRange;
 import io.spring.start.site.container.ComposeFileCustomizer;
 import io.spring.start.site.container.DockerServiceResolver;
 import io.spring.start.site.container.ServiceConnections.ServiceConnection;
@@ -33,24 +30,20 @@ import org.springframework.context.annotation.Configuration;
 @Configuration(proxyBeanMethods = false)
 class ElasticsearchProjectGenerationConfiguration {
 
-	private static final VersionRange SPRING_BOOT_4_1_OR_LATER = VersionParser.DEFAULT.parseRange("4.1.0-M1");
-
 	private static final ClassName SSL_ANNOTATION = ClassName
 		.of("org.springframework.boot.testcontainers.service.connection.Ssl");
 
 	@Bean
 	@ConditionalOnRequestedDependency("testcontainers")
 	ServiceConnectionsCustomizer elasticsearchServiceConnectionsCustomizer(Build build,
-			DockerServiceResolver serviceResolver, Testcontainers testcontainers, ProjectDescription description) {
+			DockerServiceResolver serviceResolver, Testcontainers testcontainers) {
 		Container container = testcontainers.getContainer(SupportedContainer.ELASTICSEARCH);
 		return (serviceConnections) -> {
 			if (isElasticsearchEnabled(build)) {
-				boolean isBoot41 = isBoot41(description);
-				serviceResolver.doWith((isBoot41) ? "elasticsearch9" : "elasticsearch", (service) -> {
+				serviceResolver.doWith("elasticsearch9", (service) -> {
 					ServiceConnection connection = ServiceConnection.ofContainer("elasticsearch", service,
 							container.className(), container.generic());
-					serviceConnections
-						.addServiceConnection((isBoot41) ? connection.withAnnotation(SSL_ANNOTATION) : connection);
+					serviceConnections.addServiceConnection(connection.withAnnotation(SSL_ANNOTATION));
 				});
 			}
 		};
@@ -58,12 +51,10 @@ class ElasticsearchProjectGenerationConfiguration {
 
 	@Bean
 	@ConditionalOnRequestedDependency("docker-compose")
-	ComposeFileCustomizer elasticsearchComposeFileCustomizer(Build build, DockerServiceResolver serviceResolver,
-			ProjectDescription description) {
+	ComposeFileCustomizer elasticsearchComposeFileCustomizer(Build build, DockerServiceResolver serviceResolver) {
 		return (composeFile) -> {
 			if (isElasticsearchEnabled(build)) {
-				String serviceId = isBoot41(description) ? "elasticsearch9" : "elasticsearch";
-				serviceResolver.doWith(serviceId,
+				serviceResolver.doWith("elasticsearch9",
 						(service) -> composeFile.services()
 							.add("elasticsearch",
 									service.andThen((builder) -> builder.environment("ELASTIC_PASSWORD", "secret")
@@ -76,10 +67,6 @@ class ElasticsearchProjectGenerationConfiguration {
 	private boolean isElasticsearchEnabled(Build build) {
 		return build.dependencies().has("elasticsearch") || build.dependencies().has("data-elasticsearch")
 				|| build.dependencies().has("spring-ai-vectordb-elasticsearch");
-	}
-
-	private boolean isBoot41(ProjectDescription description) {
-		return SPRING_BOOT_4_1_OR_LATER.match(description.getPlatformVersion());
 	}
 
 }

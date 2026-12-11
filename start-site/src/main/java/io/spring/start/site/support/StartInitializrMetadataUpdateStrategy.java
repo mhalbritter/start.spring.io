@@ -25,7 +25,7 @@ import org.springframework.web.client.RestClient;
  */
 public class StartInitializrMetadataUpdateStrategy extends SpringIoInitializrMetadataUpdateStrategy {
 
-	private static final Version MINIMUM_BOOT_VERSION = Version.parse("4.0.0");
+	private static final Version MINIMUM_BOOT_VERSION = Version.parse("4.1.0");
 
 	public StartInitializrMetadataUpdateStrategy(RestClient restClient, JsonMapper jsonMapper) {
 		super(restClient, jsonMapper);

@@ -5,7 +5,6 @@
 
 package io.spring.start.site.extension.dependency.springai;
 
-import io.spring.initializr.generator.condition.ConditionalOnPlatformVersion;
 import io.spring.initializr.generator.condition.ConditionalOnRequestedDependency;
 import io.spring.initializr.generator.container.docker.compose.ComposeConfig;
 import io.spring.initializr.generator.container.docker.compose.ComposeServiceConfig;
@@ -41,7 +40,6 @@ class SpringAiMilvusProjectGenerationConfiguration {
 	}
 
 	@Bean
-	@ConditionalOnPlatformVersion("4.1.0-M4")
 	@ConditionalOnRequestedDependency("docker-compose")
 	ComposeFileCustomizer milvusComposeFileCustomizer(DockerServiceResolver serviceResolver) {
 		return (composeFile) -> serviceResolver.doWith("milvus", (service) -> {

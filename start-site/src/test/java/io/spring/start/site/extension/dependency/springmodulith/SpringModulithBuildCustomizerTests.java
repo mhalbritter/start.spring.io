@@ -47,14 +47,6 @@ class SpringModulithBuildCustomizerTests extends AbstractExtensionTests {
 	}
 
 	@Test
-	void registersActuatorStarterIfActuatorsIsPresentForOlderBootVersion() {
-		Build build = createBuild(SupportedBootVersion.V4_0, "modulith", "actuator");
-		assertThat(build.dependencies().ids()).contains("modulith-actuator", "modulith-observability");
-		assertThat(build.dependencies().ids()).doesNotContain("modulith-observability-api",
-				"modulith-observability-core", "modulith-starter-insight");
-	}
-
-	@Test
 	void registersRuntimeIfFlywayIsPresent() {
 		Build build = createBuild(BOOT_VERSION, "modulith", "flyway");
 		assertThat(build.dependencies().ids()).contains("modulith-runtime");
@@ -107,28 +99,12 @@ class SpringModulithBuildCustomizerTests extends AbstractExtensionTests {
 				"modulith-observability-core");
 	}
 
-	@Test
-	void addsInsightStarterIfBothActuatorAndObservabilityDependenciesDeclaredForOlderBootVersion() {
-		Build build = createBuild(SupportedBootVersion.V4_0, "modulith", "actuator", "otlp-metrics");
-		assertThat(build.dependencies().ids()).contains("modulith-starter-insight");
-		assertThat(build.dependencies().ids()).doesNotContain("modulith-actuator", "modulith-observability",
-				"modulith-observability-api", "modulith-observability-core");
-	}
-
-	@Test
-	void addsLegacyObservabilityDependenciesForOlderBootVersion() {
-		Build build = createBuild(SupportedBootVersion.V4_0, "modulith", "otlp-metrics");
-		assertThat(build.dependencies().ids()).contains("modulith-observability");
-		assertThat(build.dependencies().ids()).doesNotContain("modulith-observability-api",
-				"modulith-observability-core", "modulith-starter-insight");
-	}
-
 	private Build createBuild(SupportedBootVersion springBootVersion, String... dependencies) {
 		InitializrMetadata metadata = getMetadata();
 		Version parsedVersion = Version.parse(springBootVersion.getVersion());
 		MavenBuild build = new MavenBuild(new MetadataBuildItemResolver(metadata, parsedVersion));
 		Arrays.stream(dependencies).forEach(build.dependencies()::add);
-		new SpringModulithBuildCustomizer(parsedVersion).customize(build);
+		new SpringModulithBuildCustomizer().customize(build);
 		return build;
 	}
 

@@ -45,6 +45,20 @@
     }, {
       "_links" : {
         "repository" : {
+          "href" : "https://api.spring.io/repositories/spring-milestones"
+        },
+        "self" : {
+          "href" : "https://api.spring.io/projects/spring-boot/releases/4.1.0-RC1"
+        }
+      },
+      "version" : "4.1.0-RC1",
+      "apiDocUrl" : "https://docs.spring.io/spring-boot/{version}/api/java/index.html",
+      "referenceDocUrl" : "https://docs.spring.io/spring-boot/{version}/index.html",
+      "status" : "PRERELEASE",
+      "current" : false
+    }, {
+      "_links" : {
+        "repository" : {
           "href" : "https://api.spring.io/repositories/spring-releases"
         },
         "self" : {

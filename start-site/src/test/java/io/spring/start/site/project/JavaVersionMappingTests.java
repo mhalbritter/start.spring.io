@@ -23,7 +23,6 @@ class JavaVersionMappingTests {
 	private final JavaVersionMapping mapping = new JavaVersionMapping();
 
 	@CsvSource(textBlock = """
-			4.0.0,17,27
 			4.1.0,17,27
 			4.2.0,17,27
 			""")
@@ -35,7 +34,6 @@ class JavaVersionMappingTests {
 	}
 
 	@CsvSource(textBlock = """
-			4.0.0,2.2.0
 			4.1.0,2.3.0
 			4.2.0,2.4.0
 			""")

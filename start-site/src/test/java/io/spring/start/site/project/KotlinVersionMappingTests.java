@@ -22,11 +22,6 @@ class KotlinVersionMappingTests {
 	private final KotlinVersionMapping mapping = new KotlinVersionMapping();
 
 	@CsvSource(textBlock = """
-			1.9.0,17,20
-			1.9.20,17,21
-			2.0.0,17,22
-			2.1.0,17,23
-			2.2.0,17,24
 			2.3.0,17,25
 			2.4.0,17,26
 			""")

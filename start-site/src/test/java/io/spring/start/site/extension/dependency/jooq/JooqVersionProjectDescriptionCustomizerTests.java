@@ -46,12 +46,4 @@ class JooqVersionProjectDescriptionCustomizerTests extends AbstractExtensionTest
 		assertThat(mavenPom(request)).hasProperty("java.version", jvmVersion);
 	}
 
-	@ParameterizedTest
-	@ValueSource(strings = { "17", "21", "25", "27" })
-	void javaVersionIsLeftAsIsWithBoot40(String jvmVersion) {
-		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_0, "jooq");
-		request.setJavaVersion(jvmVersion);
-		assertThat(mavenPom(request)).hasProperty("java.version", jvmVersion);
-	}
-
 }

@@ -29,7 +29,6 @@ public class SimpleDockerServiceResolver implements DockerServiceResolver {
 		this.dockerServices.put("azurite", azurite());
 		this.dockerServices.put("cassandra", cassandra());
 		this.dockerServices.put("chroma", chroma());
-		this.dockerServices.put("elasticsearch", elasticsearch());
 		this.dockerServices.put("kafka-native", kafkaNative());
 		this.dockerServices.put("mariaDb", mariaDb());
 		this.dockerServices.put("milvus", milvus());
@@ -86,14 +85,6 @@ public class SimpleDockerServiceResolver implements DockerServiceResolver {
 		return DockerService.withImageAndTag("chromadb/chroma")
 			.website("https://hub.docker.com/r/chromadb/chroma")
 			.randomPort(8000)
-			.build();
-	}
-
-	private static DockerService elasticsearch() {
-		// They don't provide a 'latest' tag
-		return DockerService.withImageAndTag("elasticsearch:7.17.10")
-			.website("https://hub.docker.com/_/elasticsearch")
-			.randomPorts(9200, 9300)
 			.build();
 	}
 

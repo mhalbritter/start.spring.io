@@ -14,9 +14,6 @@ import io.spring.initializr.generator.buildsystem.Dependency.Builder;
 import io.spring.initializr.generator.buildsystem.DependencyContainer;
 import io.spring.initializr.generator.buildsystem.DependencyScope;
 import io.spring.initializr.generator.spring.build.BuildCustomizer;
-import io.spring.initializr.generator.version.Version;
-import io.spring.initializr.generator.version.VersionParser;
-import io.spring.initializr.generator.version.VersionRange;
 
 /**
  * Registers Spring Modulith dependencies to the build file of the project to be created,
@@ -29,20 +26,12 @@ import io.spring.initializr.generator.version.VersionRange;
  */
 class SpringModulithBuildCustomizer implements BuildCustomizer<Build> {
 
-	private static final VersionRange SPRING_BOOT_4_1_OR_LATER = VersionParser.DEFAULT.parseRange("4.1.0-M1");
-
 	private static final Collection<String> OBSERVABILITY_DEPENDENCIES = List.of("datadog", "graphite", "influx",
 			"new-relic", "otlp-metrics", "prometheus", "zipkin");
 
 	private static final Collection<String> PERSISTENCE = List.of("jdbc", "jpa", "mongodb", "neo4j");
 
 	private static final Collection<String> BROKERS = List.of("activemq", "artemis", "kafka", "rabbitmq");
-
-	private final Version version;
-
-	SpringModulithBuildCustomizer(Version version) {
-		this.version = version;
-	}
 
 	@Override
 	public void customize(Build build) {
@@ -69,21 +58,11 @@ class SpringModulithBuildCustomizer implements BuildCustomizer<Build> {
 			dependencies.add("modulith-actuator", modulithDependency("actuator").scope(DependencyScope.RUNTIME));
 		}
 		if (hasActuator(dependencies) || hasObservability(dependencies)) {
-			if (isBoot41orLater()) {
-				dependencies.add("modulith-observability-api",
-						modulithDependency("observability-api").scope(DependencyScope.COMPILE));
-				dependencies.add("modulith-observability-core",
-						modulithDependency("observability-core").scope(DependencyScope.RUNTIME));
-			}
-			else {
-				dependencies.add("modulith-observability",
-						modulithDependency("observability").scope(DependencyScope.RUNTIME));
-			}
+			dependencies.add("modulith-observability-api",
+					modulithDependency("observability-api").scope(DependencyScope.COMPILE));
+			dependencies.add("modulith-observability-core",
+					modulithDependency("observability-core").scope(DependencyScope.RUNTIME));
 		}
-	}
-
-	private boolean isBoot41orLater() {
-		return SPRING_BOOT_4_1_OR_LATER.match(this.version);
 	}
 
 	private boolean hasActuator(DependencyContainer dependencies) {

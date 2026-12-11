@@ -36,7 +36,6 @@ class SbomCycloneDxGradleBuildCustomizerTests {
 
 	@ParameterizedTest
 	@CsvSource(textBlock = """
-			4.0.0,			3.6.1
 			4.1.0,			3.6.1
 			4.1.1-SNAPSHOT,	3.6.1
 			""")

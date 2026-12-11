@@ -105,10 +105,10 @@ class JavaVersionProjectDescriptionCustomizerTests extends AbstractExtensionTest
 
 	@Test
 	void kotlinIsCappedByTheKotlinVersionOfThePlatform() {
-		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_0, "web");
+		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_1, "web");
 		request.setJavaVersion("27");
 		request.setLanguage(KotlinLanguage.ID);
-		assertThat(mavenPom(request)).hasProperty("java.version", "24");
+		assertThat(mavenPom(request)).hasProperty("java.version", "25");
 	}
 
 	@Test
