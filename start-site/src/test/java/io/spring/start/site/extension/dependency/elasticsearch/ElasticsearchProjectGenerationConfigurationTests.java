@@ -34,14 +34,14 @@ class ElasticsearchProjectGenerationConfigurationTests extends AbstractExtension
 	@Test
 	void createsElasticsearchServiceWhenDriverIsSelected() {
 		ProjectRequest request = createProjectRequest(SupportedBootVersion.latest(), "docker-compose", "elasticsearch");
-		assertThat(composeFile(request)).hasSameContentAs(new ClassPathResource("compose/elasticsearch9.yaml"));
+		assertThat(composeFile(request)).hasSameContentAs(new ClassPathResource("compose/elasticsearch.yaml"));
 	}
 
 	@Test
 	void createsElasticsearchService() {
 		ProjectRequest request = createProjectRequest(SupportedBootVersion.latest(), "docker-compose",
 				"data-elasticsearch");
-		assertThat(composeFile(request)).hasSameContentAs(new ClassPathResource("compose/elasticsearch9.yaml"));
+		assertThat(composeFile(request)).hasSameContentAs(new ClassPathResource("compose/elasticsearch.yaml"));
 	}
 
 	@Test

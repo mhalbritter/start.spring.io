@@ -40,7 +40,7 @@ class ElasticsearchProjectGenerationConfiguration {
 		Container container = testcontainers.getContainer(SupportedContainer.ELASTICSEARCH);
 		return (serviceConnections) -> {
 			if (isElasticsearchEnabled(build)) {
-				serviceResolver.doWith("elasticsearch9", (service) -> {
+				serviceResolver.doWith("elasticsearch", (service) -> {
 					ServiceConnection connection = ServiceConnection.ofContainer("elasticsearch", service,
 							container.className(), container.generic());
 					serviceConnections.addServiceConnection(connection.withAnnotation(SSL_ANNOTATION));
@@ -54,7 +54,7 @@ class ElasticsearchProjectGenerationConfiguration {
 	ComposeFileCustomizer elasticsearchComposeFileCustomizer(Build build, DockerServiceResolver serviceResolver) {
 		return (composeFile) -> {
 			if (isElasticsearchEnabled(build)) {
-				serviceResolver.doWith("elasticsearch9",
+				serviceResolver.doWith("elasticsearch",
 						(service) -> composeFile.services()
 							.add("elasticsearch",
 									service.andThen((builder) -> builder.environment("ELASTIC_PASSWORD", "secret")

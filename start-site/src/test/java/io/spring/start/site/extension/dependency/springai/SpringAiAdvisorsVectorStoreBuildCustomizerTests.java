@@ -21,7 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SpringAiAdvisorsVectorStoreBuildCustomizerTests extends AbstractExtensionTests {
 
 	@Test
-	void shouldAddVectorStoreAdvisorIfModelAndVectorStoreIsSelectedWithBoot4OrLater() {
+	void shouldAddVectorStoreAdvisorIfModelAndVectorStoreIsSelected() {
 		ProjectRequest request = createProjectRequest(SupportedBootVersion.latest(), "spring-ai-ollama",
 				"spring-ai-vectordb-azure");
 		ProjectStructure project = generateProject(request);

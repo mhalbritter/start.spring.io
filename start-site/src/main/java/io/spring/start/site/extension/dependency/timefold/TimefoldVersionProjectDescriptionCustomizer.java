@@ -14,10 +14,10 @@ import io.spring.initializr.generator.project.ProjectDescriptionField;
 import io.spring.start.site.project.JavaVersionProjectDescriptionCustomizer;
 
 /**
- * Validate that the requested java version is compatible with the chosen Spring Boot
- * generation and adapt the request if necessary.
+ * Validate that the requested java version is compatible with Timefold and adapt the
+ * request if necessary.
  * <p>
- * Timefold 2.1.0+ is used with Boot 4.0+ and requires Java 21.
+ * Timefold 2.1.0+ requires Java 21.
  *
  * @author Moritz Halbritter
  */

@@ -27,7 +27,7 @@ class SpringSecurityWebAuthnBuildCustomizerTests extends AbstractExtensionTests 
 	}
 
 	@Test
-	void shouldAddSpringSecurityOnBoot40() {
+	void shouldAddSpringSecurity() {
 		ProjectRequest request = createProjectRequest("spring-security-webauthn");
 		assertThat(mavenPom(request)).hasDependency(getDependency("security"));
 	}

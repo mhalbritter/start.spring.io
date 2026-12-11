@@ -65,11 +65,11 @@ class TestcontainersProjectGenerationConfigurationTests extends AbstractExtensio
 	}
 
 	@Test
-	void buildWithSpringBoot4AndTestcontainersBatchDataMongoDbModule() {
-		assertThat(generateProject(SupportedBootVersion.V4_1, "testcontainers", "batch-data-mongodb")).mavenBuild()
-			.hasDependency(getDependency(SupportedBootVersion.V4_1, "batch-data-mongodb"))
+	void buildWithSpringBootAndTestcontainersBatchDataMongoDbModule() {
+		assertThat(generateProject(BOOT_VERSION, "testcontainers", "batch-data-mongodb")).mavenBuild()
+			.hasDependency(getDependency(BOOT_VERSION, "batch-data-mongodb"))
 			.hasDependency("org.testcontainers", "testcontainers-mongodb", null, "test")
-			.hasDependency(getDependency(SupportedBootVersion.V4_1, "testcontainers"));
+			.hasDependency(getDependency(BOOT_VERSION, "testcontainers"));
 	}
 
 	static Stream<Arguments> supportedTestcontainersActiveMQEntriesBuild() {
@@ -109,18 +109,22 @@ class TestcontainersProjectGenerationConfigurationTests extends AbstractExtensio
 				Arguments.arguments("cloud-gcp-pubsub", "https://java.testcontainers.org/modules/gcloud/"),
 				Arguments.arguments("cloud-starter-consul-config", "https://java.testcontainers.org/modules/consul/"),
 				Arguments.arguments("cloud-starter-vault-config", "https://java.testcontainers.org/modules/vault/"),
+				Arguments.arguments("cassandra", "https://java.testcontainers.org/modules/databases/cassandra/"),
 				Arguments.arguments("data-cassandra", "https://java.testcontainers.org/modules/databases/cassandra/"),
 				Arguments.arguments("data-cassandra-reactive",
 						"https://java.testcontainers.org/modules/databases/cassandra/"),
 				Arguments.arguments("data-couchbase", "https://java.testcontainers.org/modules/databases/couchbase/"),
 				Arguments.arguments("data-couchbase-reactive",
 						"https://java.testcontainers.org/modules/databases/couchbase/"),
+				Arguments.arguments("elasticsearch", "https://java.testcontainers.org/modules/elasticsearch/"),
 				Arguments.arguments("data-elasticsearch", "https://java.testcontainers.org/modules/elasticsearch/"),
+				Arguments.arguments("mongodb", "https://java.testcontainers.org/modules/databases/mongodb/"),
 				Arguments.arguments("data-mongodb", "https://java.testcontainers.org/modules/databases/mongodb/"),
 				Arguments.arguments("data-mongodb-reactive",
 						"https://java.testcontainers.org/modules/databases/mongodb/"),
 				Arguments.arguments("session-data-mongodb",
 						"https://java.testcontainers.org/modules/databases/mongodb/"),
+				Arguments.arguments("neo4j", "https://java.testcontainers.org/modules/databases/neo4j/"),
 				Arguments.arguments("data-neo4j", "https://java.testcontainers.org/modules/databases/neo4j/"),
 				Arguments.arguments("data-r2dbc", "https://java.testcontainers.org/modules/databases/r2dbc/"),
 				Arguments.arguments("db2", "https://java.testcontainers.org/modules/databases/db2"),
@@ -135,38 +139,15 @@ class TestcontainersProjectGenerationConfigurationTests extends AbstractExtensio
 				Arguments.arguments("sqlserver", "https://java.testcontainers.org/modules/databases/mssqlserver/"));
 	}
 
-	@ParameterizedTest
-	@MethodSource("supportedEntriesHelpDocumentBoot4")
-	void linkToSupportedEntriesWhenTestContainerIsPresentIsAddedBoot4(String dependencyId, String docHref) {
-		ProjectRequest request = createProjectRequest(BOOT_VERSION, "testcontainers", dependencyId);
-		assertThat(helpDocument(request)).contains(docHref);
-	}
-
-	@ParameterizedTest
-	@MethodSource("supportedEntriesHelpDocumentBoot4")
-	void linkToSupportedEntriesWhenTestContainerIsNotPresentIsNotAddedBoot4(String dependencyId, String docHref) {
-		ProjectRequest request = createProjectRequest(BOOT_VERSION, dependencyId);
-		assertThat(helpDocument(request)).doesNotContain(docHref);
-	}
-
-	static Stream<Arguments> supportedEntriesHelpDocumentBoot4() {
-		return Stream.of(
-				Arguments.arguments("cassandra", "https://java.testcontainers.org/modules/databases/cassandra/"),
-				Arguments.arguments("elasticsearch", "https://java.testcontainers.org/modules/elasticsearch/"),
-				Arguments.arguments("mongodb", "https://java.testcontainers.org/modules/databases/mongodb/"),
-				Arguments.arguments("neo4j", "https://java.testcontainers.org/modules/databases/neo4j/"));
-	}
-
 	@Test
 	void linkToBatchDataMongoDbWhenTestContainerIsPresentIsAdded() {
-		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_1, "testcontainers",
-				"batch-data-mongodb");
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "testcontainers", "batch-data-mongodb");
 		assertThat(helpDocument(request)).contains("https://java.testcontainers.org/modules/databases/mongodb/");
 	}
 
 	@Test
 	void linkToBatchDataMongoDbWhenTestContainerIsNotPresentIsNotAdded() {
-		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_1, "batch-data-mongodb");
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "batch-data-mongodb");
 		assertThat(helpDocument(request)).doesNotContain("https://java.testcontainers.org/modules/databases/mongodb/");
 	}
 
@@ -177,20 +158,20 @@ class TestcontainersProjectGenerationConfigurationTests extends AbstractExtensio
 	}
 
 	@Test
-	void buildWithSpringBoot31DoesNotIncludeBom() {
+	void buildDoesNotIncludeBom() {
 		assertThat(generateProject("testcontainers")).mavenBuild()
 			.doesNotHaveBom("org.testcontainers", "testcontainers-bom")
 			.hasDependency(getDependency(BOOT_VERSION, "testcontainers"));
 	}
 
 	@Test
-	void buildWithSpringBoot31IncludeSpringBootTestcontainers() {
+	void buildIncludesSpringBootTestcontainers() {
 		assertThat(generateProject("testcontainers")).mavenBuild()
 			.hasDependency("org.springframework.boot", "spring-boot-testcontainers", null, "test");
 	}
 
 	@Test
-	void buildWithSpringBoot31IncludeTestcontainersSection() {
+	void helpDocumentIncludesTestcontainersSection() {
 		assertHelpDocument("testcontainers").contains("Spring Boot Testcontainers support");
 	}
 

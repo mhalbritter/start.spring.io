@@ -45,7 +45,7 @@ class SpringIntegrationProjectGenerationConfigurationTests extends AbstractExten
 
 	@ParameterizedTest
 	@MethodSource("supportedEntries")
-	void buildWithSupportedEntriesForBoot4(String springBootDependencyId, String integrationModuleId) {
+	void buildWithSupportedEntries(String springBootDependencyId, String integrationModuleId) {
 		assertThat(generateProject(BOOT_VERSION, "integration", springBootDependencyId)).mavenBuild()
 			.hasDependency(getDependency("integration"))
 			.hasDependency(integrationDependency(integrationModuleId));
@@ -107,10 +107,10 @@ class SpringIntegrationProjectGenerationConfigurationTests extends AbstractExten
 
 	@ParameterizedTest
 	@ValueSource(strings = { "spring-grpc-server", "spring-grpc-client" })
-	void grpcAddsSpringIntegrationGrpcOnBoot41(String grpcDependency) {
-		assertThat(generateProject(SupportedBootVersion.V4_1, "integration", grpcDependency)).mavenBuild()
+	void grpcAddsSpringIntegrationGrpc(String grpcDependency) {
+		assertThat(generateProject(BOOT_VERSION, "integration", grpcDependency)).mavenBuild()
 			.hasDependency("org.springframework.integration", "spring-integration-grpc");
-		assertHelpDocument(SupportedBootVersion.V4_1, "integration", grpcDependency)
+		assertHelpDocument(BOOT_VERSION, "integration", grpcDependency)
 			.contains("https://docs.spring.io/spring-integration/reference/grpc.html");
 	}
 

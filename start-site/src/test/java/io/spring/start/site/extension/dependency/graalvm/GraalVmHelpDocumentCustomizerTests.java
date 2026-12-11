@@ -111,7 +111,7 @@ class GraalVmHelpDocumentCustomizerTests extends AbstractExtensionTests {
 	}
 
 	@Test
-	void shouldHaveGraalVM25asBaselineWhenUsingBoot4() {
+	void shouldHaveGraalVM25asBaseline() {
 		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_1, "native");
 		request.setType("maven-project");
 		assertHelpDocument(request).contains("GraalVM 25+ is required");

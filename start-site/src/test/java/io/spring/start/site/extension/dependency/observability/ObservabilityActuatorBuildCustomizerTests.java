@@ -26,7 +26,7 @@ class ObservabilityActuatorBuildCustomizerTests extends AbstractExtensionTests {
 
 	@ParameterizedTest
 	@ValueSource(strings = { "prometheus" })
-	void actuatorIsAddedWithPullBasedMetricsEntriesForBoot4(String dependency) {
+	void actuatorIsAddedWithPullBasedMetricsEntries(String dependency) {
 		assertThat(generateProject(SupportedBootVersion.latest(), dependency)).mavenBuild()
 			.hasDependency(getDependency("actuator"))
 			.doesNotHaveDependency("org.springframework.boot", "spring-boot-starter-micrometer-metrics")
@@ -35,7 +35,7 @@ class ObservabilityActuatorBuildCustomizerTests extends AbstractExtensionTests {
 
 	@ParameterizedTest
 	@ValueSource(strings = { "datadog", "dynatrace", "influx", "graphite", "new-relic", "otlp-metrics" })
-	void actuatorIsNotAddedWithPushBasedMetricsEntriesForBoot4(String dependency) {
+	void actuatorIsNotAddedWithPushBasedMetricsEntries(String dependency) {
 		Dependency actuator = getDependency("actuator");
 		assertThat(generateProject(SupportedBootVersion.latest(), dependency)).mavenBuild()
 			.doesNotHaveDependency(actuator.getGroupId(), actuator.getArtifactId())
@@ -45,7 +45,7 @@ class ObservabilityActuatorBuildCustomizerTests extends AbstractExtensionTests {
 
 	@ParameterizedTest
 	@ValueSource(strings = { "distributed-tracing", "zipkin", "opentelemetry" })
-	void actuatorIsNotAddedWithTracingEntriesForBoot4(String dependency) {
+	void actuatorIsNotAddedWithTracingEntries(String dependency) {
 		Dependency actuator = getDependency("actuator");
 		assertThat(generateProject(SupportedBootVersion.latest(), dependency)).mavenBuild()
 			.doesNotHaveDependency(actuator.getGroupId(), actuator.getArtifactId());
